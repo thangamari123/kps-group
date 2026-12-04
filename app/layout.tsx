@@ -7,6 +7,7 @@ import Footer from '@/components/layout/Footer';
 import QuotePopup from '@/components/common/QuotePopup';
 import WhatsAppButton from '@/components/common/WhatsAppButton';
 import WebinarRegistrationModal from '@/components/common/WebinarRegistrationModal';
+import ContainerCalculatorPopup from '@/components/ContainerCalculatorPopup';
 
 const inter = Inter({
   subsets: ['latin'],
@@ -50,6 +51,7 @@ export default function RootLayout({
         <Footer />
         <QuotePopup />
         <WebinarRegistrationModal />
+        <ContainerCalculatorPopup />
         <WhatsAppButton />
       </body>
     </html>

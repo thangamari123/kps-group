@@ -38,6 +38,7 @@ const ALLOWED_PREFIXES = [
   'csr/posters',
   'awards/images',
   'awards/documents',
+  'reels/images',
 ];
 
 /**
@@ -65,12 +66,76 @@ export function resolveMimeType(filename: string, declaredType?: string | null):
   return 'application/octet-stream';
 }
 
+const WEBP_ONLY_THUMBNAIL_ERROR = 'Only WEBP images are allowed for custom thumbnails.';
+
+function isReelThumbnailPrefix(prefix: string): boolean {
+  return prefix === 'reels/images' || prefix.startsWith('reels/images/');
+}
+
+async function hasValidWebpMagicBytes(file: File): Promise<boolean> {
+  try {
+    const header = new Uint8Array(await file.slice(0, 12).arrayBuffer());
+    const isRiff =
+      header.length >= 12 &&
+      header[0] === 0x52 && // R
+      header[1] === 0x49 && // I
+      header[2] === 0x46 && // F
+      header[3] === 0x46;   // F
+    const isWebp =
+      header.length >= 12 &&
+      header[8] === 0x57 &&  // W
+      header[9] === 0x45 &&  // E
+      header[10] === 0x42 && // B
+      header[11] === 0x50;   // P
+    return isRiff && isWebp;
+  } catch {
+    return false;
+  }
+}
+
 /**
  * Validates whether the uploaded file meets CMS security and type constraints
  */
-function validateUploadFile(file: File, prefix: string): { valid: boolean; error?: string; mime: string } {
+async function validateUploadFile(
+  file: File,
+  prefix: string
+): Promise<{ valid: boolean; error?: string; mime: string }> {
   const mime = resolveMimeType(file.name, file.type);
   const size = file.size;
+
+  // Strict server-side WEBP validation strictly for Instagram Reel custom thumbnails (`reels/images`)
+  if (isReelThumbnailPrefix(prefix)) {
+    const hasWebpExt = /\.webp$/i.test((file.name || '').trim());
+    const declaredType = (file.type || '').trim().toLowerCase();
+    const hasWebpMime = declaredType === 'image/webp';
+
+    if (!hasWebpExt || !hasWebpMime) {
+      return {
+        valid: false,
+        error: WEBP_ONLY_THUMBNAIL_ERROR,
+        mime,
+      };
+    }
+
+    const validSignature = await hasValidWebpMagicBytes(file);
+    if (!validSignature) {
+      return {
+        valid: false,
+        error: WEBP_ONLY_THUMBNAIL_ERROR,
+        mime,
+      };
+    }
+
+    if (size > UPLOAD_CONFIG.images.maxBytes) {
+      return {
+        valid: false,
+        error: `Image size (${(size / (1024 * 1024)).toFixed(1)}MB) exceeds maximum limit of 20MB.`,
+        mime,
+      };
+    }
+
+    return { valid: true, mime: 'image/webp' };
+  }
 
   const isVideoPrefix = prefix.includes('videos');
   const isDocPrefix = prefix.includes('documents');
@@ -113,7 +178,7 @@ function validateUploadFile(file: File, prefix: string): { valid: boolean; error
     return { valid: true, mime };
   }
 
-  // Default image validation
+  // Default image validation (gallery, blogs, csr, awards)
   const isImageMime = UPLOAD_CONFIG.images.types.includes(mime) || mime.startsWith('image/');
   const isImageExt = /\.(jpg|jpeg|png|webp|avif)$/i.test(file.name);
   if (!isImageMime && !isImageExt) {
@@ -156,6 +221,12 @@ export async function handleUploadMedia(request: Request, env: Env): Promise<Res
       return errorResponse('No file provided in form data', 400, request, allowedOrigins);
     }
 
+    if (prefix.includes('..') || prefix.includes('\\')) {
+      return errorResponse('Invalid upload prefix.', 400, request, allowedOrigins);
+    }
+
+    prefix = prefix.replace(/^\/+|\/+$/g, '').toLowerCase();
+
     const isVideoFile = file.type.startsWith('video/') || /\.(mp4|webm|mov|m4v|ogv)$/i.test(file.name);
     const isImageFile = file.type.startsWith('image/') || /\.(jpg|jpeg|png|webp|avif)$/i.test(file.name);
 
@@ -167,14 +238,13 @@ export async function handleUploadMedia(request: Request, env: Env): Promise<Res
       return errorResponse('Image selected. Switch to Video to upload a video.', 400, request, allowedOrigins);
     }
 
-    // Sanitize and validate prefix
-    prefix = prefix.replace(/^\/+|\/+$/g, '');
-    if (!ALLOWED_PREFIXES.some((p) => prefix.startsWith(p))) {
+    // Validate normalized prefix against allowlist
+    if (!ALLOWED_PREFIXES.some((p) => prefix === p || prefix.startsWith(`${p}/`))) {
       prefix = isVideoFile ? 'gallery/videos' : 'gallery/images';
     }
 
-    // Validate MIME type & file size
-    const validation = validateUploadFile(file, prefix);
+    // Validate MIME type, binary signature (for reels/images), and file size
+    const validation = await validateUploadFile(file, prefix);
     if (!validation.valid) {
       return errorResponse(validation.error || 'Invalid file', 400, request, allowedOrigins);
     }

@@ -25,6 +25,7 @@ import {
   Megaphone,
   CalendarCheck,
   Trophy,
+  Film,
 } from 'lucide-react';
 import DeleteConfirmModal from './DeleteConfirmModal';
 
@@ -94,6 +95,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
         { name: 'Gallery', href: '/admin/gallery', icon: Camera },
         { name: 'Blogs', href: '/admin/blogs', icon: BookOpen },
         { name: 'Awards', href: '/admin/awards', icon: Trophy },
+        { name: 'Instagram Reels', href: '/admin/instagram-reels', icon: Film },
         { name: 'Announcement Bar', href: '/admin/announcements', icon: Megaphone },
         { name: 'Webinar Registrations', href: '/admin/webinar-registrations', icon: CalendarCheck },
       ],
@@ -117,6 +119,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
     if (pathname.startsWith('/admin/gallery')) return { title: 'Gallery Management', section: 'Content' };
     if (pathname.startsWith('/admin/blogs')) return { title: 'Blog Management', section: 'Content' };
     if (pathname.startsWith('/admin/awards')) return { title: 'Awards Management', section: 'Content' };
+    if (pathname.startsWith('/admin/instagram-reels')) return { title: 'Instagram Reels Management', section: 'Content' };
     if (pathname.startsWith('/admin/announcements')) return { title: 'Announcement Bar', section: 'Content' };
     if (pathname.startsWith('/admin/webinar-registrations')) return { title: 'Webinar Registrations', section: 'Content' };
     if (pathname.startsWith('/admin/careers/jobs/new')) return { title: 'Create Job Post', section: 'Careers' };

@@ -29,8 +29,10 @@ import type {
   AnnouncementSettings,
   WebinarRegistration,
   WebinarRegistrationStatus,
+  InstagramReelItem,
 } from './cms-types';
 import { sanitizeFirestorePayload } from './careers-firestore';
+import { INITIAL_INSTAGRAM_REELS, parseInstagramReelUrl } from './instagram-reels';
 
 function getCurrentAuditUser(): AuditUser {
   const fbUser = auth?.currentUser;
@@ -827,5 +829,336 @@ export const webinarRegistrationsCms = {
       updatedAt: serverTimestamp(),
       updatedBy: getCurrentAuditUser(),
     });
+  },
+};
+
+// -------------------------------------------------------------
+// INSTAGRAM REELS FIRESTORE OPERATIONS
+// -------------------------------------------------------------
+const INSTAGRAM_REELS_SOURCE_DOC = ['site_settings', 'instagramReelsSource'] as const;
+const REEL_OPTIONAL_FIELDS = ['title', 'description', 'thumbnailUrl', 'thumbnailKey'] as const;
+
+export type AdminManagedStatus = 'managed' | 'unmanaged' | 'error';
+
+export interface InstagramReelInput {
+  instagramUrl: string;
+  shortcode?: string;
+  title?: string;
+  description?: string;
+  thumbnailUrl?: string;
+  thumbnailKey?: string;
+  isActive: boolean;
+  displayOrder: number;
+}
+
+function initialReelDocId(shortcode: string): string {
+  return `initial-reel-${shortcode}`;
+}
+
+function customReelDocId(shortcode: string): string {
+  return `reel-${shortcode}`;
+}
+
+export const instagramReelsCms = {
+  // Admin: every reel regardless of status, sorted by displayOrder ascending
+  async getAll(): Promise<InstagramReelItem[]> {
+    const snapshot = await getDocs(collection(db, 'instagramReels'));
+    const items = snapshot.docs.map((d) => ({ id: d.id, ...d.data() })) as InstagramReelItem[];
+    return items.sort((a, b) => (a.displayOrder ?? 0) - (b.displayOrder ?? 0));
+  },
+
+  // Public: only active reels (enforced by Firestore read rules)
+  async getActive(): Promise<InstagramReelItem[]> {
+    const q = query(collection(db, 'instagramReels'), where('isActive', '==', true));
+    const snapshot = await getDocs(q);
+    const items = snapshot.docs.map((d) => ({ id: d.id, ...d.data() })) as InstagramReelItem[];
+    return items.sort((a, b) => (a.displayOrder ?? 0) - (b.displayOrder ?? 0));
+  },
+
+  async existsByShortcode(shortcode: string, excludeId?: string): Promise<boolean> {
+    if (!shortcode) return false;
+    const q = query(collection(db, 'instagramReels'), where('shortcode', '==', shortcode));
+    const snap = await getDocs(q);
+    return snap.docs.some((d) => d.id !== excludeId);
+  },
+
+  async create(data: InstagramReelInput): Promise<string> {
+    const parsed = parseInstagramReelUrl(data.instagramUrl);
+    if (!parsed.valid || !parsed.shortcode || !parsed.canonicalUrl) {
+      throw new Error(parsed.error || 'Invalid Instagram Reel URL.');
+    }
+
+    const shortcode = parsed.shortcode;
+    const canonicalUrl = parsed.canonicalUrl;
+
+    // Pre-check query catches any legacy auto-ID records using the same shortcode
+    const duplicate = await this.existsByShortcode(shortcode);
+    if (duplicate) {
+      throw new Error(`This Instagram Reel (${shortcode}) already exists.`);
+    }
+
+    const auditUser = getCurrentAuditUser();
+    const targetRef = doc(db, 'instagramReels', customReelDocId(shortcode));
+    const initialRef = doc(db, 'instagramReels', initialReelDocId(shortcode));
+    const sourceMarkerRef = doc(db, ...INSTAGRAM_REELS_SOURCE_DOC);
+
+    const payload: Record<string, any> = {
+      ...data,
+      instagramUrl: canonicalUrl,
+      shortcode,
+      isActive: data.isActive !== false,
+      displayOrder: Number(data.displayOrder) || 1,
+    };
+    for (const field of REEL_OPTIONAL_FIELDS) {
+      if (typeof payload[field] === 'string') {
+        payload[field] = payload[field].trim();
+      }
+      if (!payload[field]) {
+        delete payload[field];
+      }
+    }
+
+    await runTransaction(db, async (tx) => {
+      const [targetSnap, initialSnap] = await Promise.all([
+        tx.get(targetRef),
+        tx.get(initialRef),
+      ]);
+
+      if (targetSnap.exists() || initialSnap.exists()) {
+        throw new Error(`This Instagram Reel (${shortcode}) already exists.`);
+      }
+
+      tx.set(
+        targetRef,
+        sanitizeFirestorePayload({
+          ...payload,
+          createdAt: serverTimestamp(),
+          updatedAt: serverTimestamp(),
+          createdBy: auditUser,
+          updatedBy: auditUser,
+        })
+      );
+      tx.set(
+        sourceMarkerRef,
+        { managed: true, updatedAt: serverTimestamp(), updatedBy: auditUser },
+        { merge: true }
+      );
+    });
+
+    return targetRef.id;
+  },
+
+  async update(id: string, data: Partial<InstagramReelInput>): Promise<void> {
+    const cleanData: Record<string, any> = {
+      ...data,
+      updatedAt: serverTimestamp(),
+      updatedBy: getCurrentAuditUser(),
+    };
+
+    let nextShortcode: string | null = null;
+    if (data.instagramUrl !== undefined) {
+      const parsed = parseInstagramReelUrl(data.instagramUrl);
+      if (!parsed.valid || !parsed.shortcode || !parsed.canonicalUrl) {
+        throw new Error(parsed.error || 'Invalid Instagram Reel URL.');
+      }
+      const duplicate = await this.existsByShortcode(parsed.shortcode, id);
+      if (duplicate) {
+        throw new Error(`Another record already uses Instagram Reel (${parsed.shortcode}).`);
+      }
+      nextShortcode = parsed.shortcode;
+      cleanData.instagramUrl = parsed.canonicalUrl;
+      cleanData.shortcode = parsed.shortcode;
+    }
+
+    if (cleanData.displayOrder !== undefined) {
+      cleanData.displayOrder = Number(cleanData.displayOrder) || 0;
+    }
+    delete cleanData.id;
+
+    for (const field of REEL_OPTIONAL_FIELDS) {
+      if (cleanData[field] === '' || cleanData[field] === null) {
+        cleanData[field] = deleteField();
+      } else if (typeof cleanData[field] === 'string') {
+        cleanData[field] = cleanData[field].trim();
+        if (!cleanData[field]) {
+          cleanData[field] = deleteField();
+        }
+      }
+    }
+
+    const sanitized = sanitizeFirestorePayload(cleanData);
+    const targetRef = doc(db, 'instagramReels', id);
+
+    if (nextShortcode) {
+      const candidateCustomRef = doc(db, 'instagramReels', customReelDocId(nextShortcode));
+      const candidateInitialRef = doc(db, 'instagramReels', initialReelDocId(nextShortcode));
+
+      await runTransaction(db, async (tx) => {
+        const [customSnap, initialSnap] = await Promise.all([
+          tx.get(candidateCustomRef),
+          tx.get(candidateInitialRef),
+        ]);
+
+        if (
+          (customSnap.exists() && customSnap.id !== id) ||
+          (initialSnap.exists() && initialSnap.id !== id)
+        ) {
+          throw new Error(`Another record already uses Instagram Reel (${nextShortcode}).`);
+        }
+
+        tx.update(targetRef, sanitized);
+      });
+      return;
+    }
+
+    await updateDoc(targetRef, sanitized);
+  },
+
+  async delete(id: string): Promise<void> {
+    await deleteDoc(doc(db, 'instagramReels', id));
+  },
+
+  async reorder(updates: { id: string; displayOrder: number }[]): Promise<void> {
+    const auditUser = getCurrentAuditUser();
+    await Promise.all(
+      updates.map((item) =>
+        updateDoc(doc(db, 'instagramReels', item.id), {
+          displayOrder: Number(item.displayOrder) || 0,
+          updatedAt: serverTimestamp(),
+          updatedBy: auditUser,
+        })
+      )
+    );
+  },
+
+  /**
+   * Seeds missing initial Reel URLs atomically without creating duplicates or
+   * overwriting existing admin-created / edited records.
+   */
+  async seedInitialReelsIfAbsent(options?: { onlyIfUnmanaged?: boolean }): Promise<number> {
+    const auditUser = getCurrentAuditUser();
+    const onlyIfUnmanaged = options?.onlyIfUnmanaged === true;
+
+    // Fetch any existing records upfront to catch non-deterministic (legacy auto-ID) documents
+    const existingSnap = await getDocs(collection(db, 'instagramReels'));
+    const existingByShortcode = new Map<string, (typeof existingSnap.docs)[number]['ref']>();
+    let maxOrder = 0;
+
+    for (const d of existingSnap.docs) {
+      const data = d.data();
+      const code = String(data?.shortcode || '').trim();
+      if (code && !existingByShortcode.has(code)) {
+        existingByShortcode.set(code, d.ref);
+      }
+      const ord = Number(data?.displayOrder);
+      if (Number.isFinite(ord)) {
+        maxOrder = Math.max(maxOrder, ord);
+      }
+    }
+
+    const sourceMarkerRef = doc(db, ...INSTAGRAM_REELS_SOURCE_DOC);
+
+    return runTransaction(db, async (tx) => {
+      const sourceMarkerSnap = await tx.get(sourceMarkerRef);
+      if (
+        onlyIfUnmanaged &&
+        sourceMarkerSnap.exists() &&
+        sourceMarkerSnap.data()?.managed === true
+      ) {
+        return 0;
+      }
+
+      // Read all deterministic and discovered refs INSIDE the transaction before any write
+      const checks = INITIAL_INSTAGRAM_REELS.map((seed) => ({
+        seed,
+        initialRef: doc(db, 'instagramReels', initialReelDocId(seed.shortcode)),
+        customRef: doc(db, 'instagramReels', customReelDocId(seed.shortcode)),
+        existingRef: existingByShortcode.get(seed.shortcode) || null,
+      }));
+
+      const results = await Promise.all(
+        checks.map(async (entry) => {
+          const [initialSnap, customSnap, existingDocSnap] = await Promise.all([
+            tx.get(entry.initialRef),
+            tx.get(entry.customRef),
+            entry.existingRef ? tx.get(entry.existingRef) : Promise.resolve(null),
+          ]);
+          return {
+            ...entry,
+            alreadyExists:
+              initialSnap.exists() ||
+              customSnap.exists() ||
+              Boolean(existingDocSnap && existingDocSnap.exists()),
+          };
+        })
+      );
+
+      let created = 0;
+      const seenShortcodes = new Set<string>();
+
+      for (const item of results) {
+        if (item.alreadyExists || seenShortcodes.has(item.seed.shortcode)) {
+          continue;
+        }
+        seenShortcodes.add(item.seed.shortcode);
+        tx.set(
+          item.initialRef,
+          sanitizeFirestorePayload({
+            instagramUrl: item.seed.instagramUrl,
+            shortcode: item.seed.shortcode,
+            isActive: item.seed.isActive,
+            displayOrder: maxOrder > 0 ? maxOrder + created + 1 : item.seed.displayOrder,
+            createdAt: serverTimestamp(),
+            updatedAt: serverTimestamp(),
+            createdBy: auditUser,
+            updatedBy: auditUser,
+          })
+        );
+        created += 1;
+      }
+
+      tx.set(
+        sourceMarkerRef,
+        { managed: true, updatedAt: serverTimestamp(), updatedBy: auditUser },
+        { merge: true }
+      );
+
+      return created;
+    });
+  },
+
+  async isThumbnailKeyReferenced(key: string, excludeReelId?: string): Promise<boolean> {
+    if (!key) return false;
+    try {
+      const snap = await getDocs(
+        query(collection(db, 'instagramReels'), where('thumbnailKey', '==', key))
+      );
+      return snap.docs.some((d) => d.id !== excludeReelId);
+    } catch (err) {
+      console.warn(`Could not verify whether reel thumbnail "${key}" is still referenced; keeping it:`, err);
+      return true;
+    }
+  },
+
+  /**
+   * Returns an explicit tri-state so callers never confuse Firestore network/permission
+   * failures with an uninitialized collection.
+   */
+  async isManagedInAdmin(): Promise<AdminManagedStatus> {
+    try {
+      const snap = await getDoc(doc(db, ...INSTAGRAM_REELS_SOURCE_DOC));
+      return snap.exists() && snap.data()?.managed === true ? 'managed' : 'unmanaged';
+    } catch (err) {
+      console.error('Failed to read Instagram Reels admin management marker:', err);
+      return 'error';
+    }
+  },
+
+  async markManagedInAdmin(): Promise<void> {
+    await setDoc(
+      doc(db, ...INSTAGRAM_REELS_SOURCE_DOC),
+      { managed: true, updatedAt: serverTimestamp(), updatedBy: getCurrentAuditUser() },
+      { merge: true }
+    );
   },
 };

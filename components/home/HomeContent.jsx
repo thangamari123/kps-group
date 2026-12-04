@@ -16,6 +16,7 @@ import { officesData } from '@/data/offices';
 import { awardsData } from '@/data/awards';
 import ServicesSection from '@/components/home/ServicesSection';
 import CTASection from '@/components/common/CTASection';
+import LogisticsInMotionSection from '@/components/reels/LogisticsInMotionSection';
 
 
 const automotiveLogisticsImg = '/images/automotive-logistics.webp';
@@ -1684,6 +1685,9 @@ export default function HomeContent() {
 
         </div>
       </section>
+
+      {/* SECTION 9B — LOGISTICS IN MOTION (Instagram Reels) */}
+      <LogisticsInMotionSection />
 
       {/* SEO Internal Links (Compact) */}
       <section className="py-5 sm:py-7 bg-[#f8fafc] border-t border-slate-200/80">

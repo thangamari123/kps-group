@@ -90,6 +90,23 @@ service cloud.firestore {
     }
 
     // ============================================================
+    // CMS: INSTAGRAM REELS COLLECTION
+    // ============================================================
+    // Public visitors can only read active Reel records (isActive == true).
+    // Only authenticated active admins can read inactive records or perform CRUD.
+    match /instagramReels/{reelId} {
+      allow read: if (resource != null && resource.data.isActive == true) || isAdmin();
+      allow write: if isAdmin();
+    }
+
+    // Marker that Instagram Reels are managed in the admin panel (prevents falling back
+    // to built-in initial reels once an admin intentionally deactivates or deletes them).
+    match /site_settings/instagramReelsSource {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // ============================================================
     // WEBINAR REGISTRATIONS
     // ============================================================
     // Visitors can only CREATE a registration, and only with exactly the expected fields, for an

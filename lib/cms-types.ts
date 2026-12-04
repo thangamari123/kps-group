@@ -188,3 +188,22 @@ export interface WebinarRegistration {
   createdAt: any;
   updatedAt: any;
 }
+
+// -------------------------------------------------------------
+// 7. Instagram Reels Model
+// -------------------------------------------------------------
+export interface InstagramReelItem {
+  id: string;
+  instagramUrl: string;
+  shortcode: string;
+  title?: string;
+  description?: string;
+  thumbnailUrl?: string;
+  thumbnailKey?: string;
+  isActive: boolean;
+  displayOrder: number;
+  createdAt: any;
+  updatedAt: any;
+  createdBy?: AuditUser;
+  updatedBy?: AuditUser;
+}

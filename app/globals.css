@@ -230,3 +230,33 @@ html[data-announcement] {
 html[data-announcement] body {
   padding-top: var(--announcement-h);
 }
+
+/* Horizontal Reel carousel scrollbar hiding while keeping native touch swipe */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Responsive official Instagram embed sizing to prevent mobile overflow */
+.kps-ig-embed-frame .instagram-media,
+.kps-ig-embed-frame iframe.instagram-media-rendered {
+  max-width: 100% !important;
+  min-width: 0 !important;
+  width: 100% !important;
+  margin: 0 auto !important;
+  box-shadow: none !important;
+}
+
+.kps-ig-embed-preview .instagram-media,
+.kps-ig-embed-preview iframe.instagram-media-rendered {
+  max-width: 100% !important;
+  min-width: 0 !important;
+  width: 100% !important;
+  margin: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
