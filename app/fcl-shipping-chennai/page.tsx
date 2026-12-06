@@ -169,7 +169,8 @@ export default function FclShippingChennaiPage() {
               <p className={pClass}>
                 If your cargo does not fill a container, less than container load (LCL) lets you share space and pay for the volume you use. The trade-off is more handling and a consolidation schedule that depends on other shippers’ cargo. FCL costs more in total but gives you exclusive use, simpler handling and a lower risk of damage. Not sure which suits you? Send us your cargo details and we will compare both options. Read more about our{' '}
                 <Link href="/services/containerized-cargo" className={linkClass}>sea freight services</Link> and{' '}
-                <Link href="/services/freight-forwarding" className={linkClass}>freight forwarding</Link>.
+                <Link href="/services/freight-forwarding" className={linkClass}>freight forwarding</Link>, or compare ocean and air shipping in our guide on{' '}
+                <Link href="/blogs/sea-freight-vs-air-freight" className={linkClass}>sea freight vs air freight</Link>.
               </p>
             </section>
 

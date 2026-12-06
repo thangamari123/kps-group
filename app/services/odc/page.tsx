@@ -356,7 +356,11 @@ export default function OdcPage() {
                   Pilot vehicles typically travel in front of and behind the load, and in sensitive areas a police or transport department escort may be needed. Crossing a bridge may also need supervision and controlled traffic.
                 </p>
                 <p className={pClass}>
-                  Permissions for ODC transport in Chennai and beyond are never automatic, so we plan for the approval time in your schedule and tell you what applies to your route.
+                  Permissions for ODC transport in Chennai and beyond are never automatic, so we plan for the approval time in your schedule and tell you what applies to your route. For how ODC road moves fit alongside break bulk, RoRo and sea transit, read our guide to{' '}
+                  <Link href="/blogs/project-cargo-logistics-in-india" className={linkClass}>
+                    project cargo logistics in India
+                  </Link>
+                  .
                 </p>
               </section>
 

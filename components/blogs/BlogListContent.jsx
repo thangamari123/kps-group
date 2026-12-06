@@ -7,6 +7,79 @@ import PageHero from '@/components/common/PageHero';
 import { blogsCms } from '@/lib/cms-firestore';
 import { cmsApi } from '@/lib/cms-api';
 
+const STATIC_BLOG_ARTICLES = [
+  {
+    id: 'project-cargo-logistics-in-india',
+    slug: 'project-cargo-logistics-in-india',
+    href: '/blogs/project-cargo-logistics-in-india',
+    title: 'Project Cargo Logistics in India: A Complete Guide',
+    excerpt:
+      'A complete guide to project cargo logistics in India: break bulk, RoRo, ODC road moves, permits, customs, costs and how to choose a provider.',
+    category: 'Project Cargo',
+    author: 'KPS Worldwide Logistics',
+    publishedAt: '2026-12-06',
+    featuredImageUrl: encodeURI('/images/Project Cargo Logistics in India.webp'),
+    tags: ['Project Cargo', 'Break Bulk & RoRo', 'ODC Transport'],
+    ctaLabel: 'Read Project Cargo Guide',
+  },
+  {
+    id: 'sea-freight-vs-air-freight',
+    slug: 'sea-freight-vs-air-freight',
+    href: '/blogs/sea-freight-vs-air-freight',
+    title: 'Sea Freight vs Air Freight: Which Is Better for Your Shipment?',
+    excerpt:
+      'Sea freight vs air freight: compare cost, speed, reliability, cargo suitability and when to use each, with a simple decision checklist.',
+    category: 'Logistics Guide',
+    author: 'KPS Worldwide Logistics',
+    publishedAt: '2026-12-06',
+    featuredImageUrl: encodeURI('/images/Sea Freight vs Air Freight Comparison.webp'),
+    tags: ['Sea Freight', 'Air Freight', 'Mode Comparison'],
+    ctaLabel: 'Compare Sea vs Air Freight',
+  },
+  {
+    id: 'customs-clearance-process-in-india',
+    slug: 'customs-clearance-process-in-india',
+    href: '/blogs/customs-clearance-process-in-india',
+    title: 'Customs Clearance Process in India: Documents and Steps',
+    excerpt:
+      'Step-by-step guide to the customs clearance process in India for imports and exports: documents, duties, ICEGATE filing and common delays.',
+    category: 'Customs Clearance',
+    author: 'KPS Worldwide Logistics',
+    publishedAt: '2026-12-06',
+    featuredImageUrl: encodeURI('/images/Customs Clearance Process in India.webp'),
+    tags: ['Customs Clearance', 'ICEGATE', 'Import & Export'],
+    ctaLabel: 'Read Customs Clearance Guide',
+  },
+  {
+    id: 'what-is-freight-forwarding-guide-for-indian-businesses',
+    slug: 'what-is-freight-forwarding-guide-for-indian-businesses',
+    href: '/blogs/what-is-freight-forwarding-guide-for-indian-businesses',
+    title: 'What Is Freight Forwarding? A Guide for Indian Businesses',
+    excerpt:
+      'What is freight forwarding? Learn what a freight forwarder does, the documents, modes, costs and how to choose one for Indian businesses.',
+    category: 'Logistics Guide',
+    author: 'KPS Worldwide Logistics',
+    publishedAt: '2026-12-06',
+    featuredImageUrl: encodeURI('/images/Freight Forwarding Guide for India.webp'),
+    tags: ['Freight Forwarding', 'India Trade', 'Logistics Guide'],
+    ctaLabel: 'Read Freight Forwarding Guide',
+  },
+  {
+    id: 'how-to-choose-a-logistics-company-in-chennai',
+    slug: 'how-to-choose-a-logistics-company-in-chennai',
+    href: '/blogs/how-to-choose-a-logistics-company-in-chennai',
+    title: 'How to Choose a Logistics Company in Chennai: A 10-Point Checklist',
+    excerpt:
+      'A 10-point checklist for choosing a logistics company in Chennai: licences, experience, customs, quotes and red flags to avoid.',
+    category: 'Logistics Guide',
+    author: 'KPS Worldwide Logistics',
+    publishedAt: '2026-12-06',
+    featuredImageUrl: encodeURI('/images/Chennai Logistics Company Checklist.webp'),
+    tags: ['Chennai Logistics', 'Selection Checklist', 'Customs'],
+    ctaLabel: 'Read Selection Checklist',
+  },
+];
+
 export default function BlogListContent() {
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('All');
@@ -34,7 +107,11 @@ export default function BlogListContent() {
     return () => { isMounted = false; };
   }, []);
 
-  const articles = cmsBlogs;
+  const articles = useMemo(() => {
+    const existingSlugs = new Set((cmsBlogs || []).map((b) => b.slug || b.id));
+    const remainingStatic = STATIC_BLOG_ARTICLES.filter((item) => !existingSlugs.has(item.slug));
+    return [...(cmsBlogs || []), ...remainingStatic];
+  }, [cmsBlogs]);
 
   const categories = useMemo(() => {
     const set = new Set();
@@ -135,13 +212,13 @@ export default function BlogListContent() {
           </div>
 
           {/* Loading State */}
-          {loading ? (
+          {loading && articles.length === 0 ? (
             <div className="py-20 text-center">
               <div className="w-10 h-10 border-3 border-brand-green border-t-transparent rounded-full animate-spin mx-auto mb-4" />
               <p className="text-xs text-brand-gray font-medium">Loading published articles...</p>
             </div>
           ) : articles.length === 0 ? (
-            /* Empty State: No Blogs in Firestore */
+            /* Empty State: No Blogs Available */
             <div className="text-center py-20 border-2 border-dashed border-brand-gray-muted rounded-2xl bg-brand-gray-light">
               <FolderOpen className="w-12 h-12 text-brand-gray mx-auto mb-4" />
               <h3 className="text-lg font-bold text-brand-green-dark">No blog posts available yet.</h3>
@@ -151,95 +228,110 @@ export default function BlogListContent() {
             </div>
           ) : filteredArticles.length > 0 ? (
             /* Article Cards Grid (3 cols on desktop, 2 on tablet, 1 on mobile) */
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-              {filteredArticles.map((article) => {
-                const imageSrc =
-                  cmsApi.resolveMediaUrl(article.featuredImageUrl || article.featuredImageKey || article.mediaUrl) ||
-                  'https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=600&q=80';
-                const articleSlug = article.slug || article.id;
-                return (
-                  <article
-                    key={article.id}
-                    className="bg-white rounded-2xl shadow-xs hover:shadow-lg transition-all duration-300 overflow-hidden border border-gray-200/80 group flex flex-col h-full hover:-translate-y-1"
-                  >
-                    {/* Top Thumbnail Image */}
-                    <div className="relative aspect-[16/10] overflow-hidden bg-gray-100 border-b border-gray-100">
-                      {imageSrc ? (
-                        <img
-                          src={imageSrc}
-                          alt={article.title}
-                          loading="lazy"
-                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                        />
-                      ) : (
-                        <div className="w-full h-full flex items-center justify-center bg-brand-green/10 text-brand-green font-bold text-xs">
-                          KPS Logistics
-                        </div>
-                      )}
-                      {article.category && (
-                        <span className="absolute top-3 left-3 bg-white/95 backdrop-blur-md text-[#006B4F] text-[10px] font-bold uppercase tracking-wider py-1 px-2.5 rounded-lg shadow-xs border border-gray-200/70">
-                          {article.category}
-                        </span>
-                      )}
-                    </div>
-
-                    {/* Card Content */}
-                    <div className="p-5 sm:p-6 flex flex-col flex-grow justify-between space-y-4">
-                      <div className="space-y-3">
-                        {/* Publication Date & Author */}
-                        <div className="flex items-center justify-between text-[11px] text-gray-500 font-normal">
-                          <div className="flex items-center space-x-1.5">
-                            <Calendar className="w-3.5 h-3.5 text-[#006B4F]" />
-                            <span>{formatDate(article.publishedAt)}</span>
+            <div>
+              {loading && (
+                <div className="flex items-center gap-2 text-xs text-brand-gray font-medium mb-6">
+                  <div className="w-3.5 h-3.5 border-2 border-brand-green border-t-transparent rounded-full animate-spin" />
+                  <span>Loading latest CMS updates...</span>
+                </div>
+              )}
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                {filteredArticles.map((article) => {
+                  const imageSrc =
+                    cmsApi.resolveMediaUrl(article.featuredImageUrl || article.featuredImageKey || article.mediaUrl) ||
+                    'https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=600&q=80';
+                  const articleSlug = article.slug || article.id;
+                  const articleHref = article.href || `/blogs/view?slug=${encodeURIComponent(articleSlug)}`;
+                  return (
+                    <article
+                      key={article.id}
+                      className="bg-white rounded-2xl shadow-xs hover:shadow-lg transition-all duration-300 overflow-hidden border border-gray-200/80 group flex flex-col h-full hover:-translate-y-1"
+                    >
+                      {/* Top Thumbnail Image */}
+                      <div className="relative aspect-square overflow-hidden bg-brand-gray-light border-b border-gray-100">
+                        {imageSrc ? (
+                          <Link href={articleHref} className="block w-full h-full">
+                            <img
+                              src={imageSrc}
+                              alt={article.title}
+                              width={1254}
+                              height={1254}
+                              loading="lazy"
+                              decoding="async"
+                              className="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-500"
+                            />
+                          </Link>
+                        ) : (
+                          <div className="w-full h-full flex items-center justify-center bg-brand-green/10 text-brand-green font-bold text-xs">
+                            KPS Logistics
                           </div>
-                          {article.author && (
-                            <div className="flex items-center space-x-1 font-medium truncate max-w-[130px]">
-                              <User className="w-3 h-3 text-gray-400 shrink-0" />
-                              <span className="truncate">{article.author}</span>
+                        )}
+                      </div>
+
+                      {/* Card Content */}
+                      <div className="p-5 sm:p-6 flex flex-col flex-grow justify-between space-y-4">
+                        <div className="space-y-3">
+                          {article.category && (
+                            <span className="inline-block bg-emerald-50 text-[#006B4F] text-[10px] font-bold uppercase tracking-wider py-0.5 px-2.5 rounded-md border border-emerald-200/70">
+                              {article.category}
+                            </span>
+                          )}
+
+                          {/* Publication Date & Author */}
+                          <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-[11px] text-gray-500 font-normal">
+                            <div className="flex items-center space-x-1.5">
+                              <Calendar className="w-3.5 h-3.5 text-[#006B4F]" />
+                              <span>{formatDate(article.publishedAt)}</span>
+                            </div>
+                            {article.author && (
+                              <div className="flex items-center space-x-1 font-medium truncate max-w-[150px]">
+                                <User className="w-3 h-3 text-gray-400 shrink-0" />
+                                <span className="truncate">{article.author}</span>
+                              </div>
+                            )}
+                          </div>
+
+                          {/* Title */}
+                          <h3 className="text-base font-bold text-[#17211E] group-hover:text-[#006B4F] transition-colors leading-snug">
+                            <Link href={articleHref} className="hover:underline">
+                              {article.title}
+                            </Link>
+                          </h3>
+
+                          {/* Excerpt */}
+                          {article.excerpt && (
+                            <p className="text-[13.5px] text-gray-700 leading-relaxed font-normal line-clamp-3">
+                              {article.excerpt}
+                            </p>
+                          )}
+
+                          {/* Tags */}
+                          {article.tags && article.tags.length > 0 && (
+                            <div className="flex flex-wrap gap-1.5 pt-1">
+                              {article.tags.slice(0, 3).map((t, idx) => (
+                                <span key={idx} className="text-[10px] bg-gray-100 text-gray-600 px-2 py-0.5 rounded-md font-medium">
+                                  #{t}
+                                </span>
+                              ))}
                             </div>
                           )}
                         </div>
 
-                        {/* Title */}
-                        <h3 className="text-base font-bold text-[#17211E] group-hover:text-[#006B4F] transition-colors leading-snug">
-                          <Link href={`/blogs/view?slug=${encodeURIComponent(articleSlug)}`} className="hover:underline">
-                            {article.title}
+                        {/* Read More Link */}
+                        <div className="pt-4 border-t border-gray-100 flex items-center justify-between">
+                          <Link
+                            href={articleHref}
+                            className="inline-flex items-center space-x-1.5 text-xs font-bold text-[#006B4F] hover:text-[#073B2C] hover:bg-[#ffc107] active:bg-[#e0a800] active:text-[#073B2C] px-3 py-1.5 rounded-lg transition-all duration-250 group/link focus-visible:ring-2 focus-visible:ring-[#ffc107]"
+                          >
+                            <span>{article.ctaLabel || 'Read More'}</span>
+                            <ArrowRight className="w-3.5 h-3.5 group-hover/link:translate-x-1 transition-transform" />
                           </Link>
-                        </h3>
-
-                        {/* Excerpt */}
-                        {article.excerpt && (
-                          <p className="text-[13.5px] text-gray-700 leading-relaxed font-normal line-clamp-3">
-                            {article.excerpt}
-                          </p>
-                        )}
-
-                        {/* Tags */}
-                        {article.tags && article.tags.length > 0 && (
-                          <div className="flex flex-wrap gap-1.5 pt-1">
-                            {article.tags.slice(0, 3).map((t, idx) => (
-                              <span key={idx} className="text-[10px] bg-gray-100 text-gray-600 px-2 py-0.5 rounded-md font-medium">
-                                #{t}
-                              </span>
-                            ))}
-                          </div>
-                        )}
+                        </div>
                       </div>
-
-                      {/* Read More Link */}
-                      <div className="pt-4 border-t border-gray-100 flex items-center justify-between">
-                        <Link
-                          href={`/blogs/view?slug=${encodeURIComponent(articleSlug)}`}
-                          className="inline-flex items-center space-x-1.5 text-xs font-bold text-[#006B4F] hover:text-[#073B2C] hover:bg-[#ffc107] active:bg-[#e0a800] active:text-[#073B2C] px-3 py-1.5 rounded-lg transition-all duration-250 group/link focus-visible:ring-2 focus-visible:ring-[#ffc107]"
-                        >
-                          <span>Read More</span>
-                          <ArrowRight className="w-3.5 h-3.5 group-hover/link:translate-x-1 transition-transform" />
-                        </Link>
-                      </div>
-                    </div>
-                  </article>
-                );
-              })}
+                    </article>
+                  );
+                })}
+              </div>
             </div>
           ) : (
             /* Search / Filter yielded no results */

@@ -189,7 +189,11 @@ export default function LogisticsCompanyChennaiPage() {
               <div className="pt-4 space-y-4">
                 <h3 className={h3Class}>How to Choose a Logistics Company in Chennai</h3>
                 <p className={pClass}>
-                  Before you appoint a partner, check a few basics. Ask whether they hold the right licences for customs work, whether they have handled your type of cargo before, and who will be your point of contact. Check how they communicate delays and what is included in their quote. A good provider answers these questions clearly and in writing. For a longer checklist, read our guide on how to choose a logistics company.
+                  Before you appoint a partner, check a few basics. Ask whether they hold the right licences for customs work, whether they have handled your type of cargo before, and who will be your point of contact. Check how they communicate delays and what is included in their quote. A good provider answers these questions clearly and in writing. For a longer checklist, read our{' '}
+                  <Link href="/blogs/how-to-choose-a-logistics-company-in-chennai" className={linkClass}>
+                    logistics company selection checklist
+                  </Link>{' '}
+                  on how to choose a logistics company in Chennai.
                 </p>
               </div>
             </section>

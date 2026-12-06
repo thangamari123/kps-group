@@ -107,7 +107,10 @@ export default function FreightForwardingPage() {
               <section className="space-y-4">
                 <h2 className={h2Class}>What Is International Freight Forwarding?</h2>
                 <p className={pClass}>
-                  A freight forwarder organises the movement of goods between countries on your behalf. It usually does not own the ships or aircraft. Instead, it books space with carriers, chooses the route and mode, handles the paperwork and coordinates every handover along the way. Businesses that use international freight forwarding in Chennai save time on bookings and documentation, avoid common customs mistakes and get a single point of contact when schedules change.
+                  A freight forwarder organises the movement of goods between countries on your behalf. It usually does not own the ships or aircraft. Instead, it books space with carriers, chooses the route and mode, handles the paperwork and coordinates every handover along the way. Businesses that use international freight forwarding in Chennai save time on bookings and documentation, avoid common customs mistakes and get a single point of contact when schedules change. New to shipping terms and documents? Read our complete guide:{' '}
+                  <Link href="/blogs/what-is-freight-forwarding-guide-for-indian-businesses" className={linkClass}>
+                    What is freight forwarding?
+                  </Link>
                 </p>
               </section>
 
@@ -200,7 +203,10 @@ export default function FreightForwardingPage() {
                   </div>
                 </div>
                 <p className={pClass}>
-                  Many shippers combine the two, for example air for samples and sea for the bulk order. When you ask us about international freight forwarding in Chennai, we compare both options for your cargo and recommend the one that balances cost, speed and risk.
+                  Many shippers combine the two, for example air for samples and sea for the bulk order. When you ask us about international freight forwarding in Chennai, we compare both options for your cargo and recommend the one that balances cost, speed and risk. For a full side-by-side comparison, read{' '}
+                  <Link href="/blogs/sea-freight-vs-air-freight" className={linkClass}>
+                    Sea Freight vs Air Freight: Which Is Better for Your Shipment?
+                  </Link>
                 </p>
               </section>
 

@@ -278,7 +278,8 @@ export default function ContainerizedCargoPage() {
                 </p>
                 <p className={pClass}>
                   This page explains what our sea freight covers, how it works and what affects the cost. For the full range of services, see our{' '}
-                  <Link href="/services" className={linkClass}>logistics services</Link>.
+                  <Link href="/services" className={linkClass}>logistics services</Link>, or compare ocean and air modes in our guide on{' '}
+                  <Link href="/blogs/sea-freight-vs-air-freight" className={linkClass}>sea freight vs air freight</Link>.
                 </p>
 
                 {/* Top Quick-Action Quote CTA */}

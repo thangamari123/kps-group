@@ -163,7 +163,8 @@ export default function ExportCustomsClearanceChennaiPage() {
             {/* Introduction */}
             <p className="text-base sm:text-lg text-brand-gray-dark leading-relaxed border-l-4 border-brand-yellow pl-4 sm:pl-6">
               KPS Worldwide Logistics handles export customs clearance in Chennai for manufacturers, traders and project exporters shipping goods out of India by sea or air. We prepare and file the Shipping Bill, check your documents for consistency, coordinate gate-in and port formalities, and follow the consignment until customs gives the Let Export Order, so your cargo makes its vessel or flight. This page covers the process, the documents and the common causes of delay. For the wider service, see our{' '}
-              <Link href="/services/customs-brokerage" className={linkClass}>customs clearance services</Link>.
+              <Link href="/services/customs-brokerage" className={linkClass}>customs clearance services</Link>, or explore our full guide on the{' '}
+              <Link href="/blogs/customs-clearance-process-in-india" className={linkClass}>customs clearance process in India</Link>.
             </p>
 
             {/* Section 2: How Export Customs Clearance in Chennai Works */}

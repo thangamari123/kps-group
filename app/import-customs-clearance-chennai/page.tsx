@@ -181,7 +181,8 @@ export default function ImportCustomsClearanceChennaiPage() {
               </p>
               <p className={pClass}>
                 This page walks through the process, the duties, the documents and the common causes of delay. For the wider service, see our{' '}
-                <Link href="/services/customs-brokerage" className={linkClass}>customs clearance services</Link>.
+                <Link href="/services/customs-brokerage" className={linkClass}>customs clearance services</Link>, or read our complete guide to the{' '}
+                <Link href="/blogs/customs-clearance-process-in-india" className={linkClass}>customs clearance process in India</Link>.
               </p>
             </div>
 

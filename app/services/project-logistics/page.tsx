@@ -279,7 +279,11 @@ export default function ProjectLogisticsPage() {
                   KPS Worldwide Logistics provides project cargo logistics in India for industrial and infrastructure projects that depend on heavy, oversized or high-value equipment arriving safely and on schedule. From our base in Chennai, we plan the whole movement before the cargo leaves: the route, the equipment, the port handling, the customs clearance and the transport to site.
                 </p>
                 <p className={pClass}>
-                  Since 1985, we have handled cargo for Indian trade, and our project team brings that experience to cargo that standard container shipping cannot take.
+                  Since 1985, we have handled cargo for Indian trade, and our project team brings that experience to cargo that standard container shipping cannot take. For an end-to-end overview of shipping methods, step-by-step planning, road permits and risk management, read our guide to{' '}
+                  <Link href="/blogs/project-cargo-logistics-in-india" className={linkClass}>
+                    project cargo logistics in India
+                  </Link>
+                  .
                 </p>
 
                 {/* Top Quick-Action Quote CTA */}

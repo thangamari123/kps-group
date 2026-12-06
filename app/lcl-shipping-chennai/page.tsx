@@ -526,7 +526,8 @@ export default function LclShippingChennaiPage() {
                   Not sure which suits you? Send us your cargo details and we will compare both. See our{' '}
                   <Link href="/fcl-shipping-chennai" className={linkClass}>FCL shipping from Chennai</Link>,{' '}
                   <Link href="/services/containerized-cargo" className={linkClass}>sea freight services</Link> and{' '}
-                  <Link href="/services/freight-forwarding" className={linkClass}>freight forwarding</Link> for the wider picture.
+                  <Link href="/services/freight-forwarding" className={linkClass}>freight forwarding</Link> for the wider picture, or read our{' '}
+                  <Link href="/blogs/sea-freight-vs-air-freight" className={linkClass}>sea freight vs air freight comparison</Link>.
                 </p>
               </div>
             </section>

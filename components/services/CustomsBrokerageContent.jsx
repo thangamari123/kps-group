@@ -548,6 +548,17 @@ export default function CustomsBrokerage() {
                     </div>
                   ))}
                 </div>
+
+                <p className="text-xs sm:text-sm text-gray-200 pt-1">
+                  Want the detailed document checklist and step-by-step import/export workflow? Read our guide to the{' '}
+                  <Link
+                    href="/blogs/customs-clearance-process-in-india"
+                    className="font-bold text-brand-yellow underline underline-offset-4 hover:text-white transition-colors"
+                  >
+                    customs clearance process in India
+                  </Link>
+                  .
+                </p>
               </div>
 
               {/* 5. Allied Government Agencies & Compliance Matrix */}
