@@ -18,10 +18,45 @@
 /admin/careers/jobs/edit /admin/careers/jobs/edit 200
 /admin/careers/jobs/edit/ /admin/careers/jobs/edit 200
 
+# Explicit Static Blog Routes & RSC payloads - Never rewrite to /blogs/view
+/blogs/__next._full.txt /blogs/__next._full.txt 200
+/blogs/__next._index.txt /blogs/__next._index.txt 200
+/blogs/__next._tree.txt /blogs/__next._tree.txt 200
+/blogs/__next.blogs/* /blogs/__next.blogs/:splat 200
+/blogs/view /blogs/view 200
+/blogs/view/ /blogs/view 200
+/blogs/view.html /blogs/view.html 200
+/blogs/view.txt /blogs/view.txt 200
+/blogs/view/* /blogs/view/:splat 200
+/blogs/how-to-choose-a-logistics-company-in-chennai /blogs/how-to-choose-a-logistics-company-in-chennai 200
+/blogs/how-to-choose-a-logistics-company-in-chennai/ /blogs/how-to-choose-a-logistics-company-in-chennai 200
+/blogs/how-to-choose-a-logistics-company-in-chennai.html /blogs/how-to-choose-a-logistics-company-in-chennai.html 200
+/blogs/how-to-choose-a-logistics-company-in-chennai.txt /blogs/how-to-choose-a-logistics-company-in-chennai.txt 200
+/blogs/how-to-choose-a-logistics-company-in-chennai/* /blogs/how-to-choose-a-logistics-company-in-chennai/:splat 200
+/blogs/what-is-freight-forwarding-guide-for-indian-businesses /blogs/what-is-freight-forwarding-guide-for-indian-businesses 200
+/blogs/what-is-freight-forwarding-guide-for-indian-businesses/ /blogs/what-is-freight-forwarding-guide-for-indian-businesses 200
+/blogs/what-is-freight-forwarding-guide-for-indian-businesses.html /blogs/what-is-freight-forwarding-guide-for-indian-businesses.html 200
+/blogs/what-is-freight-forwarding-guide-for-indian-businesses.txt /blogs/what-is-freight-forwarding-guide-for-indian-businesses.txt 200
+/blogs/what-is-freight-forwarding-guide-for-indian-businesses/* /blogs/what-is-freight-forwarding-guide-for-indian-businesses/:splat 200
+/blogs/customs-clearance-process-in-india /blogs/customs-clearance-process-in-india 200
+/blogs/customs-clearance-process-in-india/ /blogs/customs-clearance-process-in-india 200
+/blogs/customs-clearance-process-in-india.html /blogs/customs-clearance-process-in-india.html 200
+/blogs/customs-clearance-process-in-india.txt /blogs/customs-clearance-process-in-india.txt 200
+/blogs/customs-clearance-process-in-india/* /blogs/customs-clearance-process-in-india/:splat 200
+/blogs/sea-freight-vs-air-freight /blogs/sea-freight-vs-air-freight 200
+/blogs/sea-freight-vs-air-freight/ /blogs/sea-freight-vs-air-freight 200
+/blogs/sea-freight-vs-air-freight.html /blogs/sea-freight-vs-air-freight.html 200
+/blogs/sea-freight-vs-air-freight.txt /blogs/sea-freight-vs-air-freight.txt 200
+/blogs/sea-freight-vs-air-freight/* /blogs/sea-freight-vs-air-freight/:splat 200
+/blogs/project-cargo-logistics-in-india /blogs/project-cargo-logistics-in-india 200
+/blogs/project-cargo-logistics-in-india/ /blogs/project-cargo-logistics-in-india 200
+/blogs/project-cargo-logistics-in-india.html /blogs/project-cargo-logistics-in-india.html 200
+/blogs/project-cargo-logistics-in-india.txt /blogs/project-cargo-logistics-in-india.txt 200
+/blogs/project-cargo-logistics-in-india/* /blogs/project-cargo-logistics-in-india/:splat 200
+
 # Dynamic client-side routes fallback for Cloudflare Pages static hosting
 /career/* /career/view 200
 /careers/* /career/view 200
 /admin/careers/jobs/* /admin/careers/jobs/edit 200
 /admin/careers/applications/* /admin/careers/applications/view 200
 /blogs/* /blogs/view 200
-/blog/* /blogs/view 200

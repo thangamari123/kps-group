@@ -7,6 +7,7 @@ import { Calendar, ChevronLeft, User, Folder, Tag, ArrowRight, AlertCircle } fro
 import PageHero from '@/components/common/PageHero';
 import { blogsCms } from '@/lib/cms-firestore';
 import { cmsApi } from '@/lib/cms-api';
+import { resolveStaticBlogBySlug } from '@/lib/static-blogs';
 
 interface BlogDetailProps {
   blogId?: string;
@@ -55,6 +56,17 @@ export default function BlogDetailContent({ blogId }: BlogDetailProps) {
 
   useEffect(() => {
     let isMounted = true;
+    const redirectToStaticBlogIfKnown = (): boolean => {
+      const matchedStatic = resolveStaticBlogBySlug(effectiveSlug);
+      if (!matchedStatic || typeof window === 'undefined') return false;
+      const currentPath = window.location.pathname.replace(/\/+$/, '').replace(/\.html$/i, '');
+      if (currentPath !== matchedStatic.href) {
+        window.location.replace(matchedStatic.href);
+        return true;
+      }
+      return false;
+    };
+
     async function fetchArticle() {
       if (!effectiveSlug) {
         setArticle(null);
@@ -78,6 +90,7 @@ export default function BlogDetailContent({ blogId }: BlogDetailProps) {
               setRelatedBlogs(published.filter((b) => b.slug !== effectiveSlug && b.id !== effectiveSlug).slice(0, 3));
             }
           } else {
+            if (redirectToStaticBlogIfKnown()) return;
             setArticle(null);
           }
           setLoading(false);
@@ -85,6 +98,7 @@ export default function BlogDetailContent({ blogId }: BlogDetailProps) {
       } catch (err) {
         console.error('Failed to load article detail:', err);
         if (isMounted) {
+          if (redirectToStaticBlogIfKnown()) return;
           setArticle(null);
           setLoading(false);
         }
