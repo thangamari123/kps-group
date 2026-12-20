@@ -76,12 +76,20 @@ export default function ContactContent() {
               <span className="block text-[9.5px] sm:text-[11px] font-bold uppercase tracking-wider text-[#586779] group-hover:text-[#073B2C] mb-1 sm:mb-1.5 transition-colors duration-300 leading-tight">
                 PHONE HOTLINE
               </span>
-              <a 
-                href={`tel:${companyDetails.contact.phone.replace(/[\s-]/g, '')}`}
-                className="text-xs sm:text-[15px] lg:text-[17px] font-extrabold text-[#073B2C] group-hover:text-[#073B2C] transition-colors focus:outline-none focus:ring-2 focus:ring-[#ffc107] focus:ring-offset-2 rounded-md px-0.5 sm:px-1"
-              >
-                {companyDetails.contact.phone}
-              </a>
+              <div className="space-y-0.5 w-full">
+                <a
+                  href={`tel:${companyDetails.contact.phone.replace(/[\s-]/g, '')}`}
+                  className="block text-xs sm:text-[15px] lg:text-[17px] font-extrabold text-[#073B2C] group-hover:text-[#073B2C] transition-colors focus:outline-none focus:ring-2 focus:ring-[#ffc107] focus:ring-offset-2 rounded-md px-0.5 sm:px-1"
+                >
+                  {companyDetails.contact.phone}
+                </a>
+                <a
+                  href={`tel:${companyDetails.contact.whatsapp.replace(/[\s-]/g, '')}`}
+                  className="block text-xs sm:text-[15px] lg:text-[17px] font-extrabold text-[#073B2C] group-hover:text-[#073B2C] transition-colors focus:outline-none focus:ring-2 focus:ring-[#ffc107] focus:ring-offset-2 rounded-md px-0.5 sm:px-1"
+                >
+                  {companyDetails.contact.whatsapp}
+                </a>
+              </div>
             </div>
 
             {/* Card 2: Direct Email Inquiries */}
@@ -498,7 +506,7 @@ export default function ContactContent() {
                 )}
                 <div>
                   <strong className="text-[#073B2C] font-bold block mb-0.5">Central Support Desk:</strong>
-                  <p>044 - 45088099 | info@kpsgroups.net</p>
+                  <p>{companyDetails.contact.phone} / {companyDetails.contact.whatsapp} | {companyDetails.contact.email}</p>
                 </div>
               </div>
 

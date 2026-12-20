@@ -176,11 +176,22 @@ export default function Footer() {
             {/* Content: Collapsible on mobile, block on desktop */}
             <div className={`${openSections.connect ? 'block' : 'hidden'} md:block pt-3 md:pt-4`}>
               <ul className="space-y-3.5 text-xs">
-                <li className="flex items-center space-x-2.5">
-                  <Phone className="w-4 h-4 text-brand-yellow flex-shrink-0" />
-                  <a href="tel:044-45088099" className="text-gray-200 hover:text-brand-yellow font-medium transition-colors">
-                    044 - 45088099
-                  </a>
+                <li className="flex items-start space-x-2.5">
+                  <Phone className="w-4 h-4 text-brand-yellow flex-shrink-0 mt-0.5" />
+                  <div className="flex flex-col space-y-1">
+                    <a
+                      href={`tel:${companyDetails.contact.phone.replace(/[\s-]/g, '')}`}
+                      className="text-gray-200 hover:text-brand-yellow font-medium transition-colors"
+                    >
+                      {companyDetails.contact.phone}
+                    </a>
+                    <a
+                      href={`tel:${companyDetails.contact.whatsapp.replace(/[\s-]/g, '')}`}
+                      className="text-gray-200 hover:text-brand-yellow font-medium transition-colors"
+                    >
+                      {companyDetails.contact.whatsapp}
+                    </a>
+                  </div>
                 </li>
                 <li className="flex items-center space-x-2.5">
                   <Mail className="w-4 h-4 text-brand-yellow flex-shrink-0" />
