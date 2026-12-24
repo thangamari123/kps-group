@@ -40,4 +40,5 @@ worker/.dev.vars.*
 !worker/.dev.vars.example
 
 # Wrangler local state
+.wrangler/
 worker/.wrangler/

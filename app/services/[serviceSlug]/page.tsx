@@ -249,6 +249,28 @@ export default async function ServiceDetailPage({ params }: PageProps) {
                 <WarehousingView service={service} />
               )}
 
+              {serviceSlug === 'ftwz' && (
+                <div className="rounded-2xl border border-brand-green/25 bg-[#f5fbf7] p-5 sm:p-6">
+                  <p className="text-sm sm:text-base text-brand-gray-dark leading-relaxed">
+                    Comparing storage models before moving cargo? Read our guide on{' '}
+                    <Link
+                      href="/blogs/ftwz-vs-bonded-warehouse-india"
+                      className="text-brand-green font-semibold underline decoration-brand-yellow decoration-2 underline-offset-4 hover:text-brand-green-light transition-colors"
+                    >
+                      FTWZ vs bonded warehouse in India
+                    </Link>
+                    , or explore our explainer on{' '}
+                    <Link
+                      href="/free-trade-warehousing-chennai"
+                      className="text-brand-green font-semibold underline decoration-brand-yellow decoration-2 underline-offset-4 hover:text-brand-green-light transition-colors"
+                    >
+                      free trade warehousing in Chennai
+                    </Link>
+                    .
+                  </p>
+                </div>
+              )}
+
               {/* Interactive AEO FAQ Accordion */}
               {service.faqs && service.faqs.length > 0 && (
                 <AeoFaqSection 

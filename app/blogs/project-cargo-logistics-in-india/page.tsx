@@ -436,7 +436,12 @@ export default function ProjectCargoLogisticsIndiaBlogPage() {
         </div>
         <p className={seoBlogPClass}>
           Many projects combine methods, for example a flat rack by sea followed by a specialised
-          trailer by road. Ask your provider to explain why a method suits your cargo.
+          trailer by road. Ask your provider to explain why a method suits your cargo. For a closer
+          comparison of crane-lifted piece moves versus wheeled vessel loading, read our guide to{' '}
+          <Link href="/blogs/break-bulk-vs-roro-shipping" className={seoBlogLinkClass}>
+            break bulk vs RoRo shipping
+          </Link>
+          .
         </p>
       </section>
 

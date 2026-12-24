@@ -523,7 +523,8 @@ export default function LclShippingChennaiPage() {
                   FCL gives you a container to yourself, simpler handling and a lower risk of damage, but costs more in total.
                 </p>
                 <p className={pClass}>
-                  Not sure which suits you? Send us your cargo details and we will compare both. See our{' '}
+                  Not sure which suits you? Send us your cargo details and we will compare both, or read our full{' '}
+                  <Link href="/blogs/fcl-vs-lcl-shipping-guide" className={linkClass}>FCL vs LCL shipping guide</Link>. See our{' '}
                   <Link href="/fcl-shipping-chennai" className={linkClass}>FCL shipping from Chennai</Link>,{' '}
                   <Link href="/services/containerized-cargo" className={linkClass}>sea freight services</Link> and{' '}
                   <Link href="/services/freight-forwarding" className={linkClass}>freight forwarding</Link> for the wider picture, or read our{' '}

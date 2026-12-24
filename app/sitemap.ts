@@ -50,12 +50,17 @@ const pages: { path: string; lastModified: string }[] = [
   { path: '/industries/project-cargo-logistics', lastModified: '2026-11-21' },
 
   // Blog
-  { path: '/blogs', lastModified: '2026-12-06' },
+  { path: '/blogs', lastModified: '2026-12-24' },
   { path: '/blogs/how-to-choose-a-logistics-company-in-chennai', lastModified: '2026-12-06' },
   { path: '/blogs/what-is-freight-forwarding-guide-for-indian-businesses', lastModified: '2026-12-06' },
   { path: '/blogs/customs-clearance-process-in-india', lastModified: '2026-12-06' },
   { path: '/blogs/sea-freight-vs-air-freight', lastModified: '2026-12-06' },
   { path: '/blogs/project-cargo-logistics-in-india', lastModified: '2026-12-06' },
+  { path: '/blogs/fcl-vs-lcl-shipping-guide', lastModified: '2026-12-24' },
+  { path: '/blogs/ftwz-vs-bonded-warehouse-india', lastModified: '2026-12-24' },
+  { path: '/blogs/cha-vs-customs-broker', lastModified: '2026-12-24' },
+  { path: '/blogs/air-freight-guide-india', lastModified: '2026-12-24' },
+  { path: '/blogs/break-bulk-vs-roro-shipping', lastModified: '2026-12-24' },
 
   // Corporate, careers, and legal pages
   { path: '/awards', lastModified: '2026-11-21' },

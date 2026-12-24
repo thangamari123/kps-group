@@ -52,6 +52,8 @@ interface SeoBlogShellProps {
   coverImage?: {
     src: string;
     alt: string;
+    width?: number;
+    height?: number;
   };
   intro: string;
   tocSections: SeoBlogTocSection[];
@@ -184,8 +186,8 @@ export function SeoBlogShell({
                       <img
                         src={coverImage.src}
                         alt={coverImage.alt}
-                        width={1254}
-                        height={1254}
+                        width={coverImage.width ?? 1254}
+                        height={coverImage.height ?? 1254}
                         loading="eager"
                         decoding="async"
                         className="w-full h-full object-cover"

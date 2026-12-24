@@ -128,7 +128,11 @@ export default function FreightForwardingPage() {
                   <div className={cardClass}>
                     <h3 className={h3Class}>Air Freight</h3>
                     <p className={pClass}>
-                      For urgent, high-value or time-sensitive cargo, we book air freight and coordinate pickup, airport handling and customs. Air is the right choice when speed matters more than cost per kilogram, and we will tell you honestly when sea freight is the better fit.
+                      For urgent, high-value or time-sensitive cargo, we book air freight and coordinate pickup, airport handling and customs. Air is the right choice when speed matters more than cost per kilogram, and we will tell you honestly when sea freight is the better fit. Read our{' '}
+                      <Link href="/blogs/air-freight-guide-india" className={linkClass}>
+                        air freight guide for Indian shippers
+                      </Link>
+                      {' '}for chargeable weight, documents and cost tips.
                     </p>
                   </div>
                   <div className={cardClass}>

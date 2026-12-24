@@ -128,6 +128,13 @@ export default function CustomsBrokerChennaiPage() {
               <p className={pClass}>
                 These names describe the same job. “Customs House Agent” (CHA) is the traditional term, “customs broker” is the term used in current regulations, and “clearing agent” is the everyday label. Many importers search for a CHA when what they need is a licensed customs broker in Chennai who can file on their behalf. What matters is the licence, not the label.
               </p>
+              <p className={pClass}>
+                Not sure how the licensing rules changed or what separates a clearing agent from a freight forwarder? Read our guide on{' '}
+                <Link href="/blogs/cha-vs-customs-broker" className={linkClass}>
+                  what sets a CHA and a licensed customs broker apart
+                </Link>
+                .
+              </p>
             </section>
 
             <section className="space-y-5">

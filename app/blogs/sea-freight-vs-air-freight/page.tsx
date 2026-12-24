@@ -356,6 +356,13 @@ export default function SeaFreightVsAirFreightBlogPage() {
             ))}
           </ul>
         </div>
+        <p className={seoBlogPClass}>
+          For step-by-step airport handling, chargeable weight rules, required documents and cost tips, see our{' '}
+          <Link href="/blogs/air-freight-guide-india" className={seoBlogLinkClass}>
+            practical air freight guide for Indian shippers
+          </Link>
+          .
+        </p>
       </section>
 
       {/* How the Cost Compares */}
@@ -460,6 +467,10 @@ export default function SeaFreightVsAirFreightBlogPage() {
             and{' '}
             <Link href="/lcl-shipping-chennai" className={seoBlogLinkClass}>
               LCL shipping from Chennai
+            </Link>
+            , or read our dedicated{' '}
+            <Link href="/blogs/fcl-vs-lcl-shipping-guide" className={seoBlogLinkClass}>
+              FCL vs LCL shipping guide
             </Link>
             .
           </p>

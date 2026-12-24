@@ -433,6 +433,13 @@ export default function FreeTradeWarehousingChennaiPage() {
                   </table>
                 </div>
               </div>
+              <p className={pClass}>
+                For a detailed side-by-side breakdown of duty deferral, value-added handling, storage limits and evaluation questions, read our guide on{' '}
+                <Link href="/blogs/ftwz-vs-bonded-warehouse-india" className={linkClass}>
+                  FTWZ vs bonded warehouse in India
+                </Link>
+                .
+              </p>
             </section>
 
             {/* Section 6: What Affects the Cost */}

@@ -359,6 +359,14 @@ export default function ProjectLogisticsPage() {
                     KPS Worldwide Logistics acts as a project freight forwarder and logistics coordinator. Heavy lift cranes, specialized hydraulic trailers, Mafi trailers, stevedoring, and vessel space are coordinated and arranged in partnership with certified port operators, equipment leasing providers, and marine carriers under our direct on-site supervision.
                   </p>
                 </div>
+
+                <p className={pClass}>
+                  Deciding between crane-lifted piece moves and wheeled vessel loading? Read our comparison of{' '}
+                  <Link href="/blogs/break-bulk-vs-roro-shipping" className={linkClass}>
+                    break bulk vs RoRo shipping and when to use each
+                  </Link>
+                  .
+                </p>
               </section>
 
               {/* Section 3: How We Plan a Project Move */}

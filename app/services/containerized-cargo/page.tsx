@@ -380,7 +380,8 @@ export default function ContainerizedCargoPage() {
 
                 <div className="space-y-2">
                   <p className={pClass}>
-                    Not sure which fits? Send us your cargo details and we will compare both options. Our{' '}
+                    Not sure which fits? Send us your cargo details and we will compare both options, or read our{' '}
+                    <Link href="/blogs/fcl-vs-lcl-shipping-guide" className={linkClass}>FCL vs LCL shipping guide</Link>. Our{' '}
                     <Link href="/services/freight-forwarding" className={linkClass}>freight forwarding</Link>{' '}
                     team can also advise on combining sea and air freight when transit deadlines require a multimodal balance.
                   </p>

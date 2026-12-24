@@ -53,6 +53,31 @@
 /blogs/project-cargo-logistics-in-india.html /blogs/project-cargo-logistics-in-india.html 200
 /blogs/project-cargo-logistics-in-india.txt /blogs/project-cargo-logistics-in-india.txt 200
 /blogs/project-cargo-logistics-in-india/* /blogs/project-cargo-logistics-in-india/:splat 200
+/blogs/fcl-vs-lcl-shipping-guide /blogs/fcl-vs-lcl-shipping-guide 200
+/blogs/fcl-vs-lcl-shipping-guide/ /blogs/fcl-vs-lcl-shipping-guide 200
+/blogs/fcl-vs-lcl-shipping-guide.html /blogs/fcl-vs-lcl-shipping-guide.html 200
+/blogs/fcl-vs-lcl-shipping-guide.txt /blogs/fcl-vs-lcl-shipping-guide.txt 200
+/blogs/fcl-vs-lcl-shipping-guide/* /blogs/fcl-vs-lcl-shipping-guide/:splat 200
+/blogs/ftwz-vs-bonded-warehouse-india /blogs/ftwz-vs-bonded-warehouse-india 200
+/blogs/ftwz-vs-bonded-warehouse-india/ /blogs/ftwz-vs-bonded-warehouse-india 200
+/blogs/ftwz-vs-bonded-warehouse-india.html /blogs/ftwz-vs-bonded-warehouse-india.html 200
+/blogs/ftwz-vs-bonded-warehouse-india.txt /blogs/ftwz-vs-bonded-warehouse-india.txt 200
+/blogs/ftwz-vs-bonded-warehouse-india/* /blogs/ftwz-vs-bonded-warehouse-india/:splat 200
+/blogs/cha-vs-customs-broker /blogs/cha-vs-customs-broker 200
+/blogs/cha-vs-customs-broker/ /blogs/cha-vs-customs-broker 200
+/blogs/cha-vs-customs-broker.html /blogs/cha-vs-customs-broker.html 200
+/blogs/cha-vs-customs-broker.txt /blogs/cha-vs-customs-broker.txt 200
+/blogs/cha-vs-customs-broker/* /blogs/cha-vs-customs-broker/:splat 200
+/blogs/air-freight-guide-india /blogs/air-freight-guide-india 200
+/blogs/air-freight-guide-india/ /blogs/air-freight-guide-india 200
+/blogs/air-freight-guide-india.html /blogs/air-freight-guide-india.html 200
+/blogs/air-freight-guide-india.txt /blogs/air-freight-guide-india.txt 200
+/blogs/air-freight-guide-india/* /blogs/air-freight-guide-india/:splat 200
+/blogs/break-bulk-vs-roro-shipping /blogs/break-bulk-vs-roro-shipping 200
+/blogs/break-bulk-vs-roro-shipping/ /blogs/break-bulk-vs-roro-shipping 200
+/blogs/break-bulk-vs-roro-shipping.html /blogs/break-bulk-vs-roro-shipping.html 200
+/blogs/break-bulk-vs-roro-shipping.txt /blogs/break-bulk-vs-roro-shipping.txt 200
+/blogs/break-bulk-vs-roro-shipping/* /blogs/break-bulk-vs-roro-shipping/:splat 200
 
 # Dynamic client-side routes fallback for Cloudflare Pages static hosting
 /career/* /career/view 200

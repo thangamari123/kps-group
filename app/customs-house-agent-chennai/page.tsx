@@ -159,6 +159,13 @@ export default function CustomsHouseAgentChennaiPage() {
                 <p className={pClass}>
                   &ldquo;CHA&rdquo; stands for Customs House Agent, the name used under the older licensing regulations. Licensing is now governed by the Customs Brokers Licensing Regulations, 2018, which use the term &ldquo;customs broker&rdquo;, but most people in the trade still say CHA. &ldquo;Clearing agent&rdquo; is an everyday description. Whichever name you use, a customs house agent in Chennai must hold a valid licence to file declarations for others, so ask to see the licence before you appoint anyone. KPS holds a valid customs broker licence and will provide licence details and credentials upon request.
                 </p>
+                <p className={pClass}>
+                  For the regulatory timeline from 2004 to 2018, clearing-agent caveats and a checklist before appointing an agent, read our explainer comparing{' '}
+                  <Link href="/blogs/cha-vs-customs-broker" className={linkClass}>
+                    CHA and customs broker terminology in India
+                  </Link>
+                  .
+                </p>
               </div>
             </section>
 
