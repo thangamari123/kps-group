@@ -7,7 +7,6 @@ import {
   ClipboardCheck,
   FileCheck2,
   Scale,
-  ShieldAlert,
   ShieldCheck,
   Truck,
 } from 'lucide-react';
@@ -185,10 +184,8 @@ export default function ChaVsCustomsBrokerBlogPage() {
       publishedDate={PUBLISHED_DATE}
       publishedLabel="December 24, 2026"
       lastReviewed={{
-        label: 'Pending KPS Customs Team Confirmation',
-        isPending: true,
+        label: 'December 26, 2026',
       }}
-      complianceNotice="Publication Notice: Regulatory citations and terminology history in this explainer are provided for general trade orientation only and are not independent legal advice. Licensing terminology and regulatory references should be confirmed by the KPS customs team before publication, alongside KPS Worldwide Logistics's direct licence scope."
       intro="There is no real difference in the job. CHA stands for Customs House Agent, the older name for the professional who handles customs clearance for importers and exporters in India. Under the current licensing rules the term is customs broker, but most people in the trade still say CHA. Both mean a licensed professional or firm that files customs declarations on your behalf. What matters when you appoint one is the licence, not the label."
       tocSections={tocSections}
       schema={schema}
@@ -428,13 +425,6 @@ export default function ChaVsCustomsBrokerBlogPage() {
       </section>
 
       {/* How KPS Helps */}
-      {/*
-        EDITORIAL TODO FOR KPS CUSTOMS TEAM (INTERNAL ONLY — DO NOT EXPOSE IN RENDERED HTML):
-        1. Confirm whether KPS directly holds the relevant customs broker licence.
-        2. Confirm the exact legal entity named on that licence.
-        3. Confirm whether the licence number may be published publicly on this page.
-        4. Confirm which customs brokerage activities KPS performs directly versus coordinates through partners.
-      */}
       <section className="space-y-5">
         <h2 id="how-kps-helps" className={seoBlogH2Class}>
           How KPS Helps
@@ -507,15 +497,17 @@ export default function ChaVsCustomsBrokerBlogPage() {
         body="Tell us what you are importing or exporting and when it needs to move, and we will send a clear plan and written quote."
       />
 
-      {/* Visible editorial review status note */}
+      {/* General regulatory & licensing information disclaimer */}
       <div
         role="note"
-        className="rounded-xl border border-amber-200 bg-amber-50/75 px-4 py-3 text-xs sm:text-sm text-brand-gray-dark flex items-start gap-2.5"
+        className="rounded-xl border border-brand-gray-muted bg-brand-gray-light px-4 py-3 text-xs sm:text-sm text-brand-gray-dark flex items-start gap-2.5"
       >
-        <ShieldAlert className="w-4 h-4 text-[#B45309] flex-shrink-0 mt-0.5" aria-hidden="true" />
-        <p className="font-semibold text-brand-green-dark leading-relaxed">
-          Licensing terminology and regulatory references should be confirmed by the KPS customs
-          team before publication.
+        <Scale className="w-4 h-4 text-brand-green flex-shrink-0 mt-0.5" aria-hidden="true" />
+        <p className="leading-relaxed">
+          General information only: Regulatory citations and licensing terminology in this guide are
+          provided for general trade orientation and are not legal advice. Customs licensing
+          regulations and procedures may change—verify current requirements and agent licence
+          details with the relevant customs authority before filing.
         </p>
       </div>
     </SeoBlogShell>

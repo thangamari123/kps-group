@@ -312,10 +312,8 @@ export default function ProjectCargoLogisticsIndiaBlogPage() {
       publishedDate={PUBLISHED_DATE}
       publishedLabel="December 6, 2026"
       lastReviewed={{
-        label: 'Pending KPS Project Team Review',
-        isPending: true,
+        label: 'December 26, 2026',
       }}
-      complianceNotice="Technical & Compliance Review Pending: The road movement, over dimensional cargo (ODC), statutory permission, escort, and insurance sections in this guide await review by the KPS Project Logistics team before public publication. Rules, permits, and escort conditions vary by state and route—always confirm current requirements for your consignment."
       intro="Project cargo is cargo that is too large, too heavy, too valuable or too complex to move as ordinary freight, usually because it is part of a larger industrial or infrastructure project. Moving it takes planning, specialist equipment, permissions and careful handling at every stage. This guide explains what project cargo is, the ways to move it, how a project move is planned, what the road rules mean in India and how to choose a provider."
       tocSections={tocSections}
       schema={schema}

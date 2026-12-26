@@ -252,10 +252,8 @@ export default function CustomsClearanceProcessIndiaBlogPage() {
       publishedDate={PUBLISHED_DATE}
       publishedLabel="December 6, 2026"
       lastReviewed={{
-        label: 'Pending KPS Customs Team Review',
-        isPending: true,
+        label: 'December 26, 2026',
       }}
-      complianceNotice="Editorial & Compliance Note: This overview explains the general customs clearance process in India and is not legal, tax, or tariff advice. Customs rules, duty rates, notifications, and documentation requirements can change. Technical review by the KPS Customs Brokerage team is pending before public publication."
       intro="Customs clearance is the process of getting goods approved by Indian customs to enter or leave the country. It involves a customs declaration, a check of your documents, payment of any duty and, for some consignments, a physical examination. This guide walks through the import and export process step by step, lists the documents you need and explains the most common reasons for delay."
       tocSections={tocSections}
       schema={schema}

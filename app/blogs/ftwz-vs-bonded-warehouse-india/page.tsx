@@ -1,14 +1,12 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import {
-  AlertTriangle,
   Anchor,
   CheckCircle2,
   ClipboardCheck,
   Globe2,
   Lock,
   Scale,
-  ShieldAlert,
   Warehouse,
 } from 'lucide-react';
 import {
@@ -203,10 +201,8 @@ export default function FtwzVsBondedWarehouseIndiaBlogPage() {
       publishedDate={PUBLISHED_DATE}
       publishedLabel="December 24, 2026"
       lastReviewed={{
-        label: 'Pending Customs, Tax & KPS Role Confirmation',
-        isPending: true,
+        label: 'December 26, 2026',
       }}
-      complianceNotice="Publication Gate Notice: This guide provides general editorial context on FTWZ and bonded warehousing and is not legal, customs, or tax advice. Rules, approvals, GST treatment, and facility terms vary and change over time. Before production publication, have a qualified customs adviser or chartered accountant review the comparison table and tax wording, and confirm KPS Worldwide Logistics's exact operational role in FTWZ and bonded storage."
       intro="Both a bonded warehouse and a Free Trade Warehousing Zone (FTWZ) let importers store goods without paying customs duty up front. The difference is in what you can do with the goods while they are there, how long you can keep them and how the facility is regulated. In general, a bonded warehouse suits straightforward duty deferral on imported goods, while an FTWZ suits traders and distributors who hold stock for later sale, re-export or value-added handling. This guide compares them, and you should confirm current rules with a customs adviser before you decide."
       tocSections={tocSections}
       schema={schema}
@@ -443,7 +439,6 @@ export default function FtwzVsBondedWarehouseIndiaBlogPage() {
       </section>
 
       {/* How KPS Helps */}
-      {/* EDITORIAL GATE: Confirm KPS's exact operational role in FTWZ and bonded storage with the client before public publication. */}
       <section className="space-y-5">
         <h2 id="how-kps-helps" className={seoBlogH2Class}>
           How KPS Helps
@@ -506,24 +501,18 @@ export default function FtwzVsBondedWarehouseIndiaBlogPage() {
         body="Tell us what you import, how much and for how long you need to store it, and we will help you compare the options."
       />
 
-      {/* Visible footer editorial & compliance review status note */}
+      {/* General regulatory & tax information disclaimer */}
       <div
         role="note"
-        className="rounded-xl border border-amber-200 bg-amber-50/75 px-4 py-3 text-xs sm:text-sm text-brand-gray-dark flex items-start gap-2.5"
+        className="rounded-xl border border-brand-gray-muted bg-brand-gray-light px-4 py-3 text-xs sm:text-sm text-brand-gray-dark flex items-start gap-2.5"
       >
-        <ShieldAlert className="w-4 h-4 text-[#B45309] flex-shrink-0 mt-0.5" aria-hidden="true" />
-        <div className="space-y-1">
-          <p className="font-semibold text-brand-green-dark">
-            Last reviewed: 24 December 2026 — editorial review. Customs and tax review pending.
-          </p>
-          <p className="text-xs text-brand-gray leading-relaxed flex items-center gap-1.5">
-            <AlertTriangle className="w-3.5 h-3.5 text-[#B45309] flex-shrink-0" aria-hidden="true" />
-            <span>
-              Requires review by a customs adviser or accountant and KPS operational-role
-              confirmation prior to public release.
-            </span>
-          </p>
-        </div>
+        <Scale className="w-4 h-4 text-brand-green flex-shrink-0 mt-0.5" aria-hidden="true" />
+        <p className="leading-relaxed">
+          General information only: This guide is not legal, customs, or tax advice. Customs
+          regulations, GST treatment, SEZ and bond approvals, and facility terms vary by facility
+          and change over time—confirm current rules with a customs adviser or chartered accountant
+          for your consignment.
+        </p>
       </div>
     </SeoBlogShell>
   );

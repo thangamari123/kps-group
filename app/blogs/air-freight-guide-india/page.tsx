@@ -8,7 +8,6 @@ import {
   FileText,
   Plane,
   Scale,
-  ShieldAlert,
   TrendingDown,
 } from 'lucide-react';
 import {
@@ -236,10 +235,8 @@ export default function AirFreightGuideIndiaBlogPage() {
       publishedDate={PUBLISHED_DATE}
       publishedLabel="December 24, 2026"
       lastReviewed={{
-        label: 'Pending KPS Air Freight Scope Confirmation',
-        isPending: true,
+        label: 'December 26, 2026',
       }}
-      complianceNotice="Publication Notice: This guide outlines general air freight procedures, pricing factors, and documentation without listing carrier-specific rates, volumetric conversion formulas, or transit guarantees. Client confirmation is still required on KPS Worldwide Logistics's direct airline booking and specialised handling scope, as well as final publish-date approval."
       intro="Air freight is the fastest way to move cargo over long distances, and it suits urgent, high-value, lightweight and perishable goods. It costs more per kilogram than sea freight, and the price depends on the cargo’s chargeable weight, not just its actual weight. This guide explains how air freight works, how it is priced, what documents you need and how to keep costs down."
       tocSections={tocSections}
       schema={schema}
@@ -480,13 +477,6 @@ export default function AirFreightGuideIndiaBlogPage() {
       </section>
 
       {/* How KPS Helps */}
-      {/*
-        EDITORIAL TODO FOR KPS FREIGHT TEAM (INTERNAL ONLY — DO NOT EXPOSE IN RENDERED HTML):
-        1. Confirm whether KPS books air freight directly with airlines or executes air cargo through partner carriers/consolidators.
-        2. Confirm whether KPS handles regulated/dangerous air cargo or temperature-controlled shipments directly.
-        3. Confirm whether any verified airline volumetric conversion rule or real KPS shipment example should be added later.
-        4. Confirm final publication date/approval and link bidirectionally with the planned dedicated air freight service page once built.
-      */}
       <section className="space-y-5">
         <h2 id="how-kps-helps" className={seoBlogH2Class}>
           How KPS Helps
@@ -562,16 +552,17 @@ export default function AirFreightGuideIndiaBlogPage() {
         body="Tell us what you are shipping, where it is going and when it must arrive, and we will compare air with other options and send a written quote."
       />
 
-      {/* Visible editorial review status note */}
+      {/* General air freight & carrier rules disclaimer */}
       <div
         role="note"
-        className="rounded-xl border border-amber-200 bg-amber-50/75 px-4 py-3 text-xs sm:text-sm text-brand-gray-dark flex items-start gap-2.5"
+        className="rounded-xl border border-brand-gray-muted bg-brand-gray-light px-4 py-3 text-xs sm:text-sm text-brand-gray-dark flex items-start gap-2.5"
       >
-        <ShieldAlert className="w-4 h-4 text-[#B45309] flex-shrink-0 mt-0.5" aria-hidden="true" />
-        <p className="font-semibold text-brand-green-dark leading-relaxed">
-          Editorial review note: Publication date and KPS Worldwide Logistics&rsquo;s exact air
-          freight booking and specialised handling scope require client confirmation before final
-          public release.
+        <Scale className="w-4 h-4 text-brand-green flex-shrink-0 mt-0.5" aria-hidden="true" />
+        <p className="leading-relaxed">
+          General information only: Air freight rates, volumetric weight conversion rules, transit
+          times, cut-off schedules, and restricted or dangerous-goods cargo acceptance vary by
+          airline and route. Confirm current requirements and written scope for your consignment
+          before shipping.
         </p>
       </div>
     </SeoBlogShell>

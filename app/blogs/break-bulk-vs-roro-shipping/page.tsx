@@ -1,13 +1,11 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import {
-  AlertTriangle,
   Anchor,
   CheckCircle2,
   ClipboardCheck,
   FileText,
   Scale,
-  ShieldAlert,
   Ship,
   Truck,
 } from 'lucide-react';
@@ -217,10 +215,8 @@ export default function BreakBulkVsRoroShippingBlogPage() {
       publishedDate={PUBLISHED_DATE}
       publishedLabel="December 24, 2026"
       lastReviewed={{
-        label: 'Pending KPS Project Team Confirmation',
-        isPending: true,
+        label: 'December 26, 2026',
       }}
-      complianceNotice="Publication Notice: This guide provides general editorial context on break bulk, RoRo, and container options without publishing carrier-specific acceptance rules, vessel capacities, port equipment limits, rates, or schedules. Handling descriptions and KPS Worldwide Logistics's direct vs partner-coordinated project scope require project-team confirmation before final public release."
       intro="Break bulk and RoRo are two ways to ship cargo that does not go in a standard container. Break bulk cargo is loaded onto the vessel piece by piece, usually by crane. RoRo (roll-on, roll-off) cargo is driven or towed onto the vessel on its own wheels. Which one you need depends mainly on what the cargo is: wheeled equipment goes RoRo, while heavy or oversized pieces that cannot roll go break bulk. This guide explains both and how to choose."
       tocSections={tocSections}
       schema={schema}
@@ -598,13 +594,6 @@ export default function BreakBulkVsRoroShippingBlogPage() {
       </section>
 
       {/* How KPS Helps */}
-      {/*
-        EDITORIAL TODO FOR KPS PROJECT TEAM (INTERNAL ONLY — DO NOT EXPOSE IN RENDERED HTML):
-        1. Confirm whether KPS directly arranges break bulk and RoRo bookings or coordinates through carrier partners.
-        2. Confirm whether KPS handles stevedoring directly or coordinates with certified port/stevedoring partners.
-        3. Confirm whether heavy machinery and static cargo transportation are directly provided or partner-coordinated.
-        4. Confirm whether the listed service scope accurately reflects current operations, and replace the generic editorial cover illustration with approved, documented KPS project photography if available.
-      */}
       <section className="space-y-5">
         <h2 id="how-kps-helps" className={seoBlogH2Class}>
           How KPS Helps
@@ -670,29 +659,18 @@ export default function BreakBulkVsRoroShippingBlogPage() {
         body="Tell us what you are moving, where it is going and when it must arrive, and we will recommend the method and send a written quote."
       />
 
-      {/* Visible editorial review status note */}
+      {/* General shipping, carrier rules & cover illustration note */}
       <div
         role="note"
-        className="rounded-xl border border-amber-200 bg-amber-50/75 px-4 py-3 text-xs sm:text-sm text-brand-gray-dark flex items-start gap-2.5"
+        className="rounded-xl border border-brand-gray-muted bg-brand-gray-light px-4 py-3 text-xs sm:text-sm text-brand-gray-dark flex items-start gap-2.5"
       >
-        <ShieldAlert className="w-4 h-4 text-[#B45309] flex-shrink-0 mt-0.5" aria-hidden="true" />
-        <div className="space-y-1">
-          <p className="font-semibold text-brand-green-dark">
-            Editorial review note: Handling, carrier-rule, and KPS direct vs partner-coordinated
-            scope details should be confirmed by the KPS project team before final public release.
-          </p>
-          <p className="text-xs text-brand-gray leading-relaxed flex items-center gap-1.5">
-            <AlertTriangle
-              className="w-3.5 h-3.5 text-[#B45309] flex-shrink-0"
-              aria-hidden="true"
-            />
-            <span>
-              The cover artwork is an editorial port logistics illustration and does not represent a
-              documented KPS shipment; approved real project photography can replace it once
-              supplied.
-            </span>
-          </p>
-        </div>
+        <Scale className="w-4 h-4 text-brand-green flex-shrink-0 mt-0.5" aria-hidden="true" />
+        <p className="leading-relaxed">
+          General information only: Carrier acceptance rules, port equipment and ramp capabilities,
+          cargo suitability, costs, and sailing schedules vary by shipment and route—confirm current
+          vessel and port requirements before booking. Cover artwork is a general port logistics
+          illustration and does not depict a documented KPS shipment.
+        </p>
       </div>
     </SeoBlogShell>
   );
